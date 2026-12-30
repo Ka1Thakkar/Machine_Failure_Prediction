@@ -2,7 +2,7 @@
 
 Experiments in predictive maintenance: finding unusual readings in industrial sensor data and forecasting machine failures from it.
 
-The notebooks and scripts were first published by Chebrolu Niranjan in [chebro1eu/BISAG](https://github.com/chebro1eu/BISAG).
+A team project by Chebrolu Niranjan and [Kavan Thakkar](https://github.com/Ka1Thakkar). This is a copy of the team's original repository, [chebro1eu/BISAG](https://github.com/chebro1eu/BISAG).
 
 ## The data
 
