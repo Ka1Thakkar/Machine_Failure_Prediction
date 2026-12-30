@@ -1,7 +1,30 @@
-## Machine Failure Predicition Model
+# Machine failure prediction
 
-● Machine Learning model for predictive maintenance, enabling anticipation of machine failures 10 days in advance with an accuracy of
-94.6%. This facilitates proactive adjustments to prevent downtime and ensure smooth machine operation. <br /> <br />
-● Implemented anomaly detection using Mahalanobis Distance Method for efficient outlier identification. <br /> <br />
-● Employed Bi-LSTM with attention mechanism for time series analysis, capturing temporal dependencies in the data. Successfully transitioned to
-Transformer architecture to model complex temporal relationships and enhance forecasting accuracy.
+Experiments in predictive maintenance: finding unusual readings in industrial sensor data and forecasting machine failures from it.
+
+The notebooks and scripts were first published by Chebrolu Niranjan in [chebro1eu/BISAG](https://github.com/chebro1eu/BISAG).
+
+## The data
+
+Hourly readings from three pieces of equipment (loads, pressures, temperatures, water flow and oil level) with a failure flag. The dataset is not included, and the scripts read it from fixed local paths, so they will not run as they are.
+
+## What's here
+
+| Step | Approach | Where |
+|---|---|---|
+| Clean the data | Hot-deck imputation | `project.py` |
+| Find anomalies | Mahalanobis distance | `MahalonobisDistance.py`, `mahalonobis distance.ipynb` |
+| | Isolation forest, local outlier factor, one-class SVM | `IsolationForest.py`, `LocalOutlierFactor.py`, `OneClassSVM.py` |
+| | Autoencoder reconstruction error | `autoencoder.py` |
+| Forecast failures | LSTM | `forecasted.py` |
+| | Bi-LSTM encoder-decoder with attention | `Bi-DirectionalLSTM.py` |
+| | Convolutional and encoder-decoder networks | `ShortenedData.ipynb` |
+| | Stacked Bi-LSTM classifier | `Final.ipynb` |
+
+## Reading the results
+
+Failures are rare: 31 of the 1,072 hours in the test period in `Final.ipynb`. Always predicting "no failure" would score 97.1% there, so accuracy says little about these models. Precision and recall on failures, measured on held-out data, would be the numbers to trust, and they have not been calculated yet.
+
+## Built with
+
+Python, pandas, scikit-learn, TensorFlow/Keras and Matplotlib.
